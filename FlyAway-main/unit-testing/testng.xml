@@ -1,0 +1,17 @@
+<!DOCTYPE suite SYSTEM "https://testng.org/testng-1.0.dtd" >
+<suite name="FlyAway Unit Test Suite" parallel="methods" thread-count="1">
+    
+    <test name="Model Tests">
+        <classes>
+            <class name="tests.SearchTest"/>
+            <class name="tests.BookingTest"/>
+        </classes>
+    </test>
+    
+    <test name="Utility Tests">
+        <classes>
+            <class name="tests.DatabaseUtilTest"/>
+        </classes>
+    </test>
+    
+</suite> 

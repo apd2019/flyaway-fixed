@@ -1,0 +1,12 @@
+pages\BasePage.class
+pages\PaymentPage.class
+pages\BookingDetailsPage.class
+pages\LoginPage.class
+pages\HomePage.class
+pages\SearchPortalPage.class
+pages\ChangePasswordPage.class
+pages\AdminDashboardPage.class
+pages\SearchResultsPage.class
+pages\ThankYouPage.class
+pages\ShowBookingsPage.class
+pages\AddFlightPage.class

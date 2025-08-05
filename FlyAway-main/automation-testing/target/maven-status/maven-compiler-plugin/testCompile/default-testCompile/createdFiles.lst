@@ -1,0 +1,5 @@
+tests\BaseTest.class
+tests\AdminTest.class
+tests\HomePageTest.class
+tests\FlightBookingTest.class
+tests\FlightSearchTest.class

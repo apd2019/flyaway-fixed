@@ -1,0 +1,720 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testng-results ignored="0" total="22" passed="13" failed="9" skipped="0">
+  <reporter-output>
+  </reporter-output>
+  <suite started-at="2025-08-01T02:24:32 IST" name="FlyAway Test Suite" finished-at="2025-08-01T02:27:29 IST" duration-ms="177118">
+    <groups>
+    </groups>
+    <test started-at="2025-08-01T02:24:32 IST" name="Home Page Tests" finished-at="2025-08-01T02:24:39 IST" duration-ms="7494">
+      <class name="tests.HomePageTest">
+        <test-method is-config="true" signature="setUp()[pri:0, instance:tests.HomePageTest@747ddf94]" started-at="2025-08-01T02:24:32 IST" name="setUp" finished-at="2025-08-01T02:24:34 IST" duration-ms="1940" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- setUp -->
+        <test-method is-config="true" signature="navigateToHomePage()[pri:0, instance:tests.HomePageTest@747ddf94]" started-at="2025-08-01T02:24:34 IST" name="navigateToHomePage" finished-at="2025-08-01T02:24:37 IST" duration-ms="3363" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- navigateToHomePage -->
+        <test-method signature="testAdminLoginNavigation()[pri:0, instance:tests.HomePageTest@747ddf94]" started-at="2025-08-01T02:24:37 IST" name="testAdminLoginNavigation" description="Verify Admin Login button navigates to login page" finished-at="2025-08-01T02:24:38 IST" duration-ms="986" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testAdminLoginNavigation -->
+        <test-method is-config="true" signature="navigateToHomePage()[pri:0, instance:tests.HomePageTest@747ddf94]" started-at="2025-08-01T02:24:38 IST" name="navigateToHomePage" finished-at="2025-08-01T02:24:38 IST" duration-ms="48" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- navigateToHomePage -->
+        <test-method signature="testBookFlightsNavigation()[pri:0, instance:tests.HomePageTest@747ddf94]" started-at="2025-08-01T02:24:38 IST" name="testBookFlightsNavigation" description="Verify Book Flights button navigates to search portal" finished-at="2025-08-01T02:24:39 IST" duration-ms="647" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testBookFlightsNavigation -->
+        <test-method is-config="true" signature="navigateToHomePage()[pri:0, instance:tests.HomePageTest@747ddf94]" started-at="2025-08-01T02:24:39 IST" name="navigateToHomePage" finished-at="2025-08-01T02:24:39 IST" duration-ms="51" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- navigateToHomePage -->
+        <test-method signature="testHomePageLoads()[pri:0, instance:tests.HomePageTest@747ddf94]" started-at="2025-08-01T02:24:39 IST" name="testHomePageLoads" description="Verify homepage loads correctly" finished-at="2025-08-01T02:24:39 IST" duration-ms="221" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testHomePageLoads -->
+        <test-method is-config="true" signature="tearDown()[pri:0, instance:tests.HomePageTest@747ddf94]" started-at="2025-08-01T02:24:39 IST" name="tearDown" finished-at="2025-08-01T02:24:39 IST" duration-ms="193" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- tearDown -->
+      </class> <!-- tests.HomePageTest -->
+    </test> <!-- Home Page Tests -->
+    <test started-at="2025-08-01T02:24:40 IST" name="Flight Search Tests" finished-at="2025-08-01T02:25:47 IST" duration-ms="67450">
+      <class name="tests.FlightSearchTest">
+        <test-method is-config="true" signature="setUp()[pri:0, instance:tests.FlightSearchTest@4afcd809]" started-at="2025-08-01T02:24:40 IST" name="setUp" finished-at="2025-08-01T02:24:40 IST" duration-ms="756" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- setUp -->
+        <test-method is-config="true" signature="navigateToHomePage()[pri:0, instance:tests.FlightSearchTest@4afcd809]" started-at="2025-08-01T02:24:40 IST" name="navigateToHomePage" finished-at="2025-08-01T02:24:41 IST" duration-ms="244" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- navigateToHomePage -->
+        <test-method signature="testInvalidFlightSearch(java.lang.String,java.lang.String,java.lang.String,java.lang.String)[pri:0, instance:tests.FlightSearchTest@4afcd809]" started-at="2025-08-01T02:24:41 IST" name="testInvalidFlightSearch" description="Test invalid flight search scenarios" data-provider="invalidFlightSearchData" finished-at="2025-08-01T02:24:52 IST" duration-ms="11328" status="FAIL">
+          <params>
+            <param index="0">
+              <value>
+                <![CDATA[2024-07-01]]>
+              </value>
+            </param>
+            <param index="1">
+              <value>
+                <![CDATA[India]]>
+              </value>
+            </param>
+            <param index="2">
+              <value>
+                <![CDATA[India]]>
+              </value>
+            </param>
+            <param index="3">
+              <value>
+                <![CDATA[1]]>
+              </value>
+            </param>
+          </params>
+          <exception class="java.lang.AssertionError">
+            <message>
+              <![CDATA[Search results page should be loaded expected [true] but found [false]]]>
+            </message>
+            <full-stacktrace>
+              <![CDATA[java.lang.AssertionError: Search results page should be loaded expected [true] but found [false]
+at org.testng.Assert.fail(Assert.java:111)
+at org.testng.Assert.failNotEquals(Assert.java:1578)
+at org.testng.Assert.assertTrue(Assert.java:57)
+at tests.FlightSearchTest.testInvalidFlightSearch(FlightSearchTest.java:63)
+at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:104)
+at java.base/java.lang.reflect.Method.invoke(Method.java:565)
+at org.testng.internal.invokers.MethodInvocationHelper.invokeMethod(MethodInvocationHelper.java:139)
+at org.testng.internal.invokers.TestInvoker.invokeMethod(TestInvoker.java:664)
+at org.testng.internal.invokers.TestInvoker.invokeTestMethod(TestInvoker.java:228)
+at org.testng.internal.invokers.MethodRunner.runInSequence(MethodRunner.java:63)
+at org.testng.internal.invokers.TestInvoker$MethodInvocationAgent.invoke(TestInvoker.java:961)
+at org.testng.internal.invokers.TestInvoker.invokeTestMethods(TestInvoker.java:201)
+at org.testng.internal.invokers.TestMethodWorker.invokeTestMethods(TestMethodWorker.java:148)
+at org.testng.internal.invokers.TestMethodWorker.run(TestMethodWorker.java:128)
+at java.base/java.util.concurrent.Executors$RunnableAdapter.call(Executors.java:545)
+at java.base/java.util.concurrent.FutureTask.run(FutureTask.java:328)
+at org.testng.internal.thread.graph.TestNGFutureTask.run(TestNGFutureTask.java:22)
+at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1095)
+at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:619)
+at java.base/java.lang.Thread.run(Thread.java:1447)
+]]>
+            </full-stacktrace>
+          </exception> <!-- java.lang.AssertionError -->
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testInvalidFlightSearch -->
+        <test-method is-config="true" signature="navigateToHomePage()[pri:0, instance:tests.FlightSearchTest@4afcd809]" started-at="2025-08-01T02:24:52 IST" name="navigateToHomePage" finished-at="2025-08-01T02:24:52 IST" duration-ms="40" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- navigateToHomePage -->
+        <test-method signature="testInvalidFlightSearch(java.lang.String,java.lang.String,java.lang.String,java.lang.String)[pri:0, instance:tests.FlightSearchTest@4afcd809]" started-at="2025-08-01T02:24:52 IST" name="testInvalidFlightSearch" description="Test invalid flight search scenarios" data-provider="invalidFlightSearchData" finished-at="2025-08-01T02:25:03 IST" duration-ms="10758" status="FAIL">
+          <params>
+            <param index="0">
+              <value>
+                <![CDATA[2024-07-01]]>
+              </value>
+            </param>
+            <param index="1">
+              <value>
+                <![CDATA[USA]]>
+              </value>
+            </param>
+            <param index="2">
+              <value>
+                <![CDATA[USA]]>
+              </value>
+            </param>
+            <param index="3">
+              <value>
+                <![CDATA[2]]>
+              </value>
+            </param>
+          </params>
+          <exception class="java.lang.AssertionError">
+            <message>
+              <![CDATA[Search results page should be loaded expected [true] but found [false]]]>
+            </message>
+            <full-stacktrace>
+              <![CDATA[java.lang.AssertionError: Search results page should be loaded expected [true] but found [false]
+at org.testng.Assert.fail(Assert.java:111)
+at org.testng.Assert.failNotEquals(Assert.java:1578)
+at org.testng.Assert.assertTrue(Assert.java:57)
+at tests.FlightSearchTest.testInvalidFlightSearch(FlightSearchTest.java:63)
+at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:104)
+at java.base/java.lang.reflect.Method.invoke(Method.java:565)
+at org.testng.internal.invokers.MethodInvocationHelper.invokeMethod(MethodInvocationHelper.java:139)
+at org.testng.internal.invokers.TestInvoker.invokeMethod(TestInvoker.java:664)
+at org.testng.internal.invokers.TestInvoker.invokeTestMethod(TestInvoker.java:228)
+at org.testng.internal.invokers.MethodRunner.runInSequence(MethodRunner.java:63)
+at org.testng.internal.invokers.TestInvoker$MethodInvocationAgent.invoke(TestInvoker.java:961)
+at org.testng.internal.invokers.TestInvoker.invokeTestMethods(TestInvoker.java:201)
+at org.testng.internal.invokers.TestMethodWorker.invokeTestMethods(TestMethodWorker.java:148)
+at org.testng.internal.invokers.TestMethodWorker.run(TestMethodWorker.java:128)
+at java.base/java.util.concurrent.Executors$RunnableAdapter.call(Executors.java:545)
+at java.base/java.util.concurrent.FutureTask.run(FutureTask.java:328)
+at org.testng.internal.thread.graph.TestNGFutureTask.run(TestNGFutureTask.java:22)
+at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1095)
+at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:619)
+at java.base/java.lang.Thread.run(Thread.java:1447)
+]]>
+            </full-stacktrace>
+          </exception> <!-- java.lang.AssertionError -->
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testInvalidFlightSearch -->
+        <test-method is-config="true" signature="navigateToHomePage()[pri:0, instance:tests.FlightSearchTest@4afcd809]" started-at="2025-08-01T02:25:03 IST" name="navigateToHomePage" finished-at="2025-08-01T02:25:03 IST" duration-ms="45" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- navigateToHomePage -->
+        <test-method signature="testSearchFormFields()[pri:0, instance:tests.FlightSearchTest@4afcd809]" started-at="2025-08-01T02:25:03 IST" name="testSearchFormFields" description="Test individual form field functionality" finished-at="2025-08-01T02:25:03 IST" duration-ms="486" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testSearchFormFields -->
+        <test-method is-config="true" signature="navigateToHomePage()[pri:0, instance:tests.FlightSearchTest@4afcd809]" started-at="2025-08-01T02:25:03 IST" name="navigateToHomePage" finished-at="2025-08-01T02:25:03 IST" duration-ms="36" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- navigateToHomePage -->
+        <test-method signature="testSearchPortalPageLoads()[pri:0, instance:tests.FlightSearchTest@4afcd809]" started-at="2025-08-01T02:25:03 IST" name="testSearchPortalPageLoads" description="Verify search portal page loads correctly" finished-at="2025-08-01T02:25:03 IST" duration-ms="223" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testSearchPortalPageLoads -->
+        <test-method is-config="true" signature="navigateToHomePage()[pri:0, instance:tests.FlightSearchTest@4afcd809]" started-at="2025-08-01T02:25:03 IST" name="navigateToHomePage" finished-at="2025-08-01T02:25:03 IST" duration-ms="33" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- navigateToHomePage -->
+        <test-method signature="testValidFlightSearch(java.lang.String,java.lang.String,java.lang.String,java.lang.String)[pri:0, instance:tests.FlightSearchTest@4afcd809]" started-at="2025-08-01T02:25:03 IST" name="testValidFlightSearch" description="Test valid flight search scenarios" data-provider="validFlightSearchData" finished-at="2025-08-01T02:25:14 IST" duration-ms="10582" status="FAIL">
+          <params>
+            <param index="0">
+              <value>
+                <![CDATA[2024-07-01]]>
+              </value>
+            </param>
+            <param index="1">
+              <value>
+                <![CDATA[India]]>
+              </value>
+            </param>
+            <param index="2">
+              <value>
+                <![CDATA[USA]]>
+              </value>
+            </param>
+            <param index="3">
+              <value>
+                <![CDATA[2]]>
+              </value>
+            </param>
+          </params>
+          <exception class="java.lang.AssertionError">
+            <message>
+              <![CDATA[Search results page should be loaded expected [true] but found [false]]]>
+            </message>
+            <full-stacktrace>
+              <![CDATA[java.lang.AssertionError: Search results page should be loaded expected [true] but found [false]
+at org.testng.Assert.fail(Assert.java:111)
+at org.testng.Assert.failNotEquals(Assert.java:1578)
+at org.testng.Assert.assertTrue(Assert.java:57)
+at tests.FlightSearchTest.testValidFlightSearch(FlightSearchTest.java:46)
+at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:104)
+at java.base/java.lang.reflect.Method.invoke(Method.java:565)
+at org.testng.internal.invokers.MethodInvocationHelper.invokeMethod(MethodInvocationHelper.java:139)
+at org.testng.internal.invokers.TestInvoker.invokeMethod(TestInvoker.java:664)
+at org.testng.internal.invokers.TestInvoker.invokeTestMethod(TestInvoker.java:228)
+at org.testng.internal.invokers.MethodRunner.runInSequence(MethodRunner.java:63)
+at org.testng.internal.invokers.TestInvoker$MethodInvocationAgent.invoke(TestInvoker.java:961)
+at org.testng.internal.invokers.TestInvoker.invokeTestMethods(TestInvoker.java:201)
+at org.testng.internal.invokers.TestMethodWorker.invokeTestMethods(TestMethodWorker.java:148)
+at org.testng.internal.invokers.TestMethodWorker.run(TestMethodWorker.java:128)
+at java.base/java.util.concurrent.Executors$RunnableAdapter.call(Executors.java:545)
+at java.base/java.util.concurrent.FutureTask.run(FutureTask.java:328)
+at org.testng.internal.thread.graph.TestNGFutureTask.run(TestNGFutureTask.java:22)
+at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1095)
+at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:619)
+at java.base/java.lang.Thread.run(Thread.java:1447)
+]]>
+            </full-stacktrace>
+          </exception> <!-- java.lang.AssertionError -->
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testValidFlightSearch -->
+        <test-method is-config="true" signature="navigateToHomePage()[pri:0, instance:tests.FlightSearchTest@4afcd809]" started-at="2025-08-01T02:25:14 IST" name="navigateToHomePage" finished-at="2025-08-01T02:25:14 IST" duration-ms="42" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- navigateToHomePage -->
+        <test-method signature="testValidFlightSearch(java.lang.String,java.lang.String,java.lang.String,java.lang.String)[pri:0, instance:tests.FlightSearchTest@4afcd809]" started-at="2025-08-01T02:25:14 IST" name="testValidFlightSearch" description="Test valid flight search scenarios" data-provider="validFlightSearchData" finished-at="2025-08-01T02:25:25 IST" duration-ms="10684" status="FAIL">
+          <params>
+            <param index="0">
+              <value>
+                <![CDATA[2024-07-01]]>
+              </value>
+            </param>
+            <param index="1">
+              <value>
+                <![CDATA[USA]]>
+              </value>
+            </param>
+            <param index="2">
+              <value>
+                <![CDATA[India]]>
+              </value>
+            </param>
+            <param index="3">
+              <value>
+                <![CDATA[1]]>
+              </value>
+            </param>
+          </params>
+          <exception class="java.lang.AssertionError">
+            <message>
+              <![CDATA[Search results page should be loaded expected [true] but found [false]]]>
+            </message>
+            <full-stacktrace>
+              <![CDATA[java.lang.AssertionError: Search results page should be loaded expected [true] but found [false]
+at org.testng.Assert.fail(Assert.java:111)
+at org.testng.Assert.failNotEquals(Assert.java:1578)
+at org.testng.Assert.assertTrue(Assert.java:57)
+at tests.FlightSearchTest.testValidFlightSearch(FlightSearchTest.java:46)
+at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:104)
+at java.base/java.lang.reflect.Method.invoke(Method.java:565)
+at org.testng.internal.invokers.MethodInvocationHelper.invokeMethod(MethodInvocationHelper.java:139)
+at org.testng.internal.invokers.TestInvoker.invokeMethod(TestInvoker.java:664)
+at org.testng.internal.invokers.TestInvoker.invokeTestMethod(TestInvoker.java:228)
+at org.testng.internal.invokers.MethodRunner.runInSequence(MethodRunner.java:63)
+at org.testng.internal.invokers.TestInvoker$MethodInvocationAgent.invoke(TestInvoker.java:961)
+at org.testng.internal.invokers.TestInvoker.invokeTestMethods(TestInvoker.java:201)
+at org.testng.internal.invokers.TestMethodWorker.invokeTestMethods(TestMethodWorker.java:148)
+at org.testng.internal.invokers.TestMethodWorker.run(TestMethodWorker.java:128)
+at java.base/java.util.concurrent.Executors$RunnableAdapter.call(Executors.java:545)
+at java.base/java.util.concurrent.FutureTask.run(FutureTask.java:328)
+at org.testng.internal.thread.graph.TestNGFutureTask.run(TestNGFutureTask.java:22)
+at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1095)
+at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:619)
+at java.base/java.lang.Thread.run(Thread.java:1447)
+]]>
+            </full-stacktrace>
+          </exception> <!-- java.lang.AssertionError -->
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testValidFlightSearch -->
+        <test-method is-config="true" signature="navigateToHomePage()[pri:0, instance:tests.FlightSearchTest@4afcd809]" started-at="2025-08-01T02:25:25 IST" name="navigateToHomePage" finished-at="2025-08-01T02:25:25 IST" duration-ms="94" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- navigateToHomePage -->
+        <test-method signature="testValidFlightSearch(java.lang.String,java.lang.String,java.lang.String,java.lang.String)[pri:0, instance:tests.FlightSearchTest@4afcd809]" started-at="2025-08-01T02:25:25 IST" name="testValidFlightSearch" description="Test valid flight search scenarios" data-provider="validFlightSearchData" finished-at="2025-08-01T02:25:36 IST" duration-ms="10922" status="FAIL">
+          <params>
+            <param index="0">
+              <value>
+                <![CDATA[2024-07-01]]>
+              </value>
+            </param>
+            <param index="1">
+              <value>
+                <![CDATA[India]]>
+              </value>
+            </param>
+            <param index="2">
+              <value>
+                <![CDATA[UK]]>
+              </value>
+            </param>
+            <param index="3">
+              <value>
+                <![CDATA[3]]>
+              </value>
+            </param>
+          </params>
+          <exception class="java.lang.AssertionError">
+            <message>
+              <![CDATA[Search results page should be loaded expected [true] but found [false]]]>
+            </message>
+            <full-stacktrace>
+              <![CDATA[java.lang.AssertionError: Search results page should be loaded expected [true] but found [false]
+at org.testng.Assert.fail(Assert.java:111)
+at org.testng.Assert.failNotEquals(Assert.java:1578)
+at org.testng.Assert.assertTrue(Assert.java:57)
+at tests.FlightSearchTest.testValidFlightSearch(FlightSearchTest.java:46)
+at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:104)
+at java.base/java.lang.reflect.Method.invoke(Method.java:565)
+at org.testng.internal.invokers.MethodInvocationHelper.invokeMethod(MethodInvocationHelper.java:139)
+at org.testng.internal.invokers.TestInvoker.invokeMethod(TestInvoker.java:664)
+at org.testng.internal.invokers.TestInvoker.invokeTestMethod(TestInvoker.java:228)
+at org.testng.internal.invokers.MethodRunner.runInSequence(MethodRunner.java:63)
+at org.testng.internal.invokers.TestInvoker$MethodInvocationAgent.invoke(TestInvoker.java:961)
+at org.testng.internal.invokers.TestInvoker.invokeTestMethods(TestInvoker.java:201)
+at org.testng.internal.invokers.TestMethodWorker.invokeTestMethods(TestMethodWorker.java:148)
+at org.testng.internal.invokers.TestMethodWorker.run(TestMethodWorker.java:128)
+at java.base/java.util.concurrent.Executors$RunnableAdapter.call(Executors.java:545)
+at java.base/java.util.concurrent.FutureTask.run(FutureTask.java:328)
+at org.testng.internal.thread.graph.TestNGFutureTask.run(TestNGFutureTask.java:22)
+at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1095)
+at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:619)
+at java.base/java.lang.Thread.run(Thread.java:1447)
+]]>
+            </full-stacktrace>
+          </exception> <!-- java.lang.AssertionError -->
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testValidFlightSearch -->
+        <test-method is-config="true" signature="navigateToHomePage()[pri:0, instance:tests.FlightSearchTest@4afcd809]" started-at="2025-08-01T02:25:36 IST" name="navigateToHomePage" finished-at="2025-08-01T02:25:36 IST" duration-ms="59" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- navigateToHomePage -->
+        <test-method signature="testValidFlightSearch(java.lang.String,java.lang.String,java.lang.String,java.lang.String)[pri:0, instance:tests.FlightSearchTest@4afcd809]" started-at="2025-08-01T02:25:36 IST" name="testValidFlightSearch" description="Test valid flight search scenarios" data-provider="validFlightSearchData" finished-at="2025-08-01T02:25:47 IST" duration-ms="10916" status="FAIL">
+          <params>
+            <param index="0">
+              <value>
+                <![CDATA[2024-07-01]]>
+              </value>
+            </param>
+            <param index="1">
+              <value>
+                <![CDATA[UK]]>
+              </value>
+            </param>
+            <param index="2">
+              <value>
+                <![CDATA[USA]]>
+              </value>
+            </param>
+            <param index="3">
+              <value>
+                <![CDATA[2]]>
+              </value>
+            </param>
+          </params>
+          <exception class="java.lang.AssertionError">
+            <message>
+              <![CDATA[Search results page should be loaded expected [true] but found [false]]]>
+            </message>
+            <full-stacktrace>
+              <![CDATA[java.lang.AssertionError: Search results page should be loaded expected [true] but found [false]
+at org.testng.Assert.fail(Assert.java:111)
+at org.testng.Assert.failNotEquals(Assert.java:1578)
+at org.testng.Assert.assertTrue(Assert.java:57)
+at tests.FlightSearchTest.testValidFlightSearch(FlightSearchTest.java:46)
+at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:104)
+at java.base/java.lang.reflect.Method.invoke(Method.java:565)
+at org.testng.internal.invokers.MethodInvocationHelper.invokeMethod(MethodInvocationHelper.java:139)
+at org.testng.internal.invokers.TestInvoker.invokeMethod(TestInvoker.java:664)
+at org.testng.internal.invokers.TestInvoker.invokeTestMethod(TestInvoker.java:228)
+at org.testng.internal.invokers.MethodRunner.runInSequence(MethodRunner.java:63)
+at org.testng.internal.invokers.TestInvoker$MethodInvocationAgent.invoke(TestInvoker.java:961)
+at org.testng.internal.invokers.TestInvoker.invokeTestMethods(TestInvoker.java:201)
+at org.testng.internal.invokers.TestMethodWorker.invokeTestMethods(TestMethodWorker.java:148)
+at org.testng.internal.invokers.TestMethodWorker.run(TestMethodWorker.java:128)
+at java.base/java.util.concurrent.Executors$RunnableAdapter.call(Executors.java:545)
+at java.base/java.util.concurrent.FutureTask.run(FutureTask.java:328)
+at org.testng.internal.thread.graph.TestNGFutureTask.run(TestNGFutureTask.java:22)
+at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1095)
+at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:619)
+at java.base/java.lang.Thread.run(Thread.java:1447)
+]]>
+            </full-stacktrace>
+          </exception> <!-- java.lang.AssertionError -->
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testValidFlightSearch -->
+        <test-method is-config="true" signature="tearDown()[pri:0, instance:tests.FlightSearchTest@4afcd809]" started-at="2025-08-01T02:25:47 IST" name="tearDown" finished-at="2025-08-01T02:25:47 IST" duration-ms="180" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- tearDown -->
+      </class> <!-- tests.FlightSearchTest -->
+    </test> <!-- Flight Search Tests -->
+    <test started-at="2025-08-01T02:25:47 IST" name="Flight Booking Tests" finished-at="2025-08-01T02:26:44 IST" duration-ms="56612">
+      <class name="tests.FlightBookingTest">
+        <test-method is-config="true" signature="setUp()[pri:0, instance:tests.FlightBookingTest@557caf28]" started-at="2025-08-01T02:25:47 IST" name="setUp" finished-at="2025-08-01T02:25:48 IST" duration-ms="639" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- setUp -->
+        <test-method is-config="true" signature="navigateToHomePage()[pri:0, instance:tests.FlightBookingTest@557caf28]" started-at="2025-08-01T02:25:48 IST" name="navigateToHomePage" finished-at="2025-08-01T02:25:48 IST" duration-ms="287" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- navigateToHomePage -->
+        <test-method signature="testBookingConfirmation()[pri:0, instance:tests.FlightBookingTest@557caf28]" started-at="2025-08-01T02:25:48 IST" name="testBookingConfirmation" description="Test booking confirmation page elements" finished-at="2025-08-01T02:25:59 IST" duration-ms="11292" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testBookingConfirmation -->
+        <test-method is-config="true" signature="navigateToHomePage()[pri:0, instance:tests.FlightBookingTest@557caf28]" started-at="2025-08-01T02:25:59 IST" name="navigateToHomePage" finished-at="2025-08-01T02:25:59 IST" duration-ms="63" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- navigateToHomePage -->
+        <test-method signature="testBookingDetailsForm()[pri:0, instance:tests.FlightBookingTest@557caf28]" started-at="2025-08-01T02:25:59 IST" name="testBookingDetailsForm" description="Test booking details form validation" finished-at="2025-08-01T02:26:11 IST" duration-ms="11384" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testBookingDetailsForm -->
+        <test-method is-config="true" signature="navigateToHomePage()[pri:0, instance:tests.FlightBookingTest@557caf28]" started-at="2025-08-01T02:26:11 IST" name="navigateToHomePage" finished-at="2025-08-01T02:26:11 IST" duration-ms="42" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- navigateToHomePage -->
+        <test-method signature="testCompleteFlightBooking(java.lang.String,java.lang.String,java.lang.String,java.lang.String,java.lang.String,java.lang.String,java.lang.String,java.lang.String,java.lang.String)[pri:0, instance:tests.FlightBookingTest@557caf28]" started-at="2025-08-01T02:26:11 IST" name="testCompleteFlightBooking" description="Test complete flight booking flow" data-provider="bookingData" finished-at="2025-08-01T02:26:22 IST" duration-ms="10821" status="FAIL">
+          <params>
+            <param index="0">
+              <value>
+                <![CDATA[2024-07-01]]>
+              </value>
+            </param>
+            <param index="1">
+              <value>
+                <![CDATA[India]]>
+              </value>
+            </param>
+            <param index="2">
+              <value>
+                <![CDATA[USA]]>
+              </value>
+            </param>
+            <param index="3">
+              <value>
+                <![CDATA[2]]>
+              </value>
+            </param>
+            <param index="4">
+              <value>
+                <![CDATA[John Doe]]>
+              </value>
+            </param>
+            <param index="5">
+              <value>
+                <![CDATA[john.doe@email.com]]>
+              </value>
+            </param>
+            <param index="6">
+              <value>
+                <![CDATA[1234567890]]>
+              </value>
+            </param>
+            <param index="7">
+              <value>
+                <![CDATA[John Doe]]>
+              </value>
+            </param>
+            <param index="8">
+              <value>
+                <![CDATA[1234567890123456]]>
+              </value>
+            </param>
+          </params>
+          <exception class="java.lang.AssertionError">
+            <message>
+              <![CDATA[Flights should be available expected [true] but found [false]]]>
+            </message>
+            <full-stacktrace>
+              <![CDATA[java.lang.AssertionError: Flights should be available expected [true] but found [false]
+at org.testng.Assert.fail(Assert.java:111)
+at org.testng.Assert.failNotEquals(Assert.java:1578)
+at org.testng.Assert.assertTrue(Assert.java:57)
+at tests.FlightBookingTest.testCompleteFlightBooking(FlightBookingTest.java:29)
+at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:104)
+at java.base/java.lang.reflect.Method.invoke(Method.java:565)
+at org.testng.internal.invokers.MethodInvocationHelper.invokeMethod(MethodInvocationHelper.java:139)
+at org.testng.internal.invokers.TestInvoker.invokeMethod(TestInvoker.java:664)
+at org.testng.internal.invokers.TestInvoker.invokeTestMethod(TestInvoker.java:228)
+at org.testng.internal.invokers.MethodRunner.runInSequence(MethodRunner.java:63)
+at org.testng.internal.invokers.TestInvoker$MethodInvocationAgent.invoke(TestInvoker.java:961)
+at org.testng.internal.invokers.TestInvoker.invokeTestMethods(TestInvoker.java:201)
+at org.testng.internal.invokers.TestMethodWorker.invokeTestMethods(TestMethodWorker.java:148)
+at org.testng.internal.invokers.TestMethodWorker.run(TestMethodWorker.java:128)
+at java.base/java.util.concurrent.Executors$RunnableAdapter.call(Executors.java:545)
+at java.base/java.util.concurrent.FutureTask.run(FutureTask.java:328)
+at org.testng.internal.thread.graph.TestNGFutureTask.run(TestNGFutureTask.java:22)
+at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1095)
+at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:619)
+at java.base/java.lang.Thread.run(Thread.java:1447)
+]]>
+            </full-stacktrace>
+          </exception> <!-- java.lang.AssertionError -->
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testCompleteFlightBooking -->
+        <test-method is-config="true" signature="navigateToHomePage()[pri:0, instance:tests.FlightBookingTest@557caf28]" started-at="2025-08-01T02:26:22 IST" name="navigateToHomePage" finished-at="2025-08-01T02:26:22 IST" duration-ms="67" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- navigateToHomePage -->
+        <test-method signature="testCompleteFlightBooking(java.lang.String,java.lang.String,java.lang.String,java.lang.String,java.lang.String,java.lang.String,java.lang.String,java.lang.String,java.lang.String)[pri:0, instance:tests.FlightBookingTest@557caf28]" started-at="2025-08-01T02:26:22 IST" name="testCompleteFlightBooking" description="Test complete flight booking flow" data-provider="bookingData" finished-at="2025-08-01T02:26:33 IST" duration-ms="11019" status="FAIL">
+          <params>
+            <param index="0">
+              <value>
+                <![CDATA[2024-07-01]]>
+              </value>
+            </param>
+            <param index="1">
+              <value>
+                <![CDATA[USA]]>
+              </value>
+            </param>
+            <param index="2">
+              <value>
+                <![CDATA[India]]>
+              </value>
+            </param>
+            <param index="3">
+              <value>
+                <![CDATA[1]]>
+              </value>
+            </param>
+            <param index="4">
+              <value>
+                <![CDATA[Jane Smith]]>
+              </value>
+            </param>
+            <param index="5">
+              <value>
+                <![CDATA[jane.smith@email.com]]>
+              </value>
+            </param>
+            <param index="6">
+              <value>
+                <![CDATA[9876543210]]>
+              </value>
+            </param>
+            <param index="7">
+              <value>
+                <![CDATA[Jane Smith]]>
+              </value>
+            </param>
+            <param index="8">
+              <value>
+                <![CDATA[9876543210987654]]>
+              </value>
+            </param>
+          </params>
+          <exception class="java.lang.AssertionError">
+            <message>
+              <![CDATA[Flights should be available expected [true] but found [false]]]>
+            </message>
+            <full-stacktrace>
+              <![CDATA[java.lang.AssertionError: Flights should be available expected [true] but found [false]
+at org.testng.Assert.fail(Assert.java:111)
+at org.testng.Assert.failNotEquals(Assert.java:1578)
+at org.testng.Assert.assertTrue(Assert.java:57)
+at tests.FlightBookingTest.testCompleteFlightBooking(FlightBookingTest.java:29)
+at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:104)
+at java.base/java.lang.reflect.Method.invoke(Method.java:565)
+at org.testng.internal.invokers.MethodInvocationHelper.invokeMethod(MethodInvocationHelper.java:139)
+at org.testng.internal.invokers.TestInvoker.invokeMethod(TestInvoker.java:664)
+at org.testng.internal.invokers.TestInvoker.invokeTestMethod(TestInvoker.java:228)
+at org.testng.internal.invokers.MethodRunner.runInSequence(MethodRunner.java:63)
+at org.testng.internal.invokers.TestInvoker$MethodInvocationAgent.invoke(TestInvoker.java:961)
+at org.testng.internal.invokers.TestInvoker.invokeTestMethods(TestInvoker.java:201)
+at org.testng.internal.invokers.TestMethodWorker.invokeTestMethods(TestMethodWorker.java:148)
+at org.testng.internal.invokers.TestMethodWorker.run(TestMethodWorker.java:128)
+at java.base/java.util.concurrent.Executors$RunnableAdapter.call(Executors.java:545)
+at java.base/java.util.concurrent.FutureTask.run(FutureTask.java:328)
+at org.testng.internal.thread.graph.TestNGFutureTask.run(TestNGFutureTask.java:22)
+at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1095)
+at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:619)
+at java.base/java.lang.Thread.run(Thread.java:1447)
+]]>
+            </full-stacktrace>
+          </exception> <!-- java.lang.AssertionError -->
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testCompleteFlightBooking -->
+        <test-method is-config="true" signature="navigateToHomePage()[pri:0, instance:tests.FlightBookingTest@557caf28]" started-at="2025-08-01T02:26:33 IST" name="navigateToHomePage" finished-at="2025-08-01T02:26:33 IST" duration-ms="59" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- navigateToHomePage -->
+        <test-method signature="testPaymentForm()[pri:0, instance:tests.FlightBookingTest@557caf28]" started-at="2025-08-01T02:26:33 IST" name="testPaymentForm" description="Test payment form validation" finished-at="2025-08-01T02:26:43 IST" duration-ms="10753" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testPaymentForm -->
+        <test-method is-config="true" signature="tearDown()[pri:0, instance:tests.FlightBookingTest@557caf28]" started-at="2025-08-01T02:26:43 IST" name="tearDown" finished-at="2025-08-01T02:26:44 IST" duration-ms="179" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- tearDown -->
+      </class> <!-- tests.FlightBookingTest -->
+    </test> <!-- Flight Booking Tests -->
+    <test started-at="2025-08-01T02:26:44 IST" name="Admin Tests" finished-at="2025-08-01T02:27:29 IST" duration-ms="45510">
+      <class name="tests.AdminTest">
+        <test-method is-config="true" signature="setUp()[pri:0, instance:tests.AdminTest@34e9fd99]" started-at="2025-08-01T02:26:44 IST" name="setUp" finished-at="2025-08-01T02:26:44 IST" duration-ms="758" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- setUp -->
+        <test-method is-config="true" signature="navigateToHomePage()[pri:0, instance:tests.AdminTest@34e9fd99]" started-at="2025-08-01T02:26:44 IST" name="navigateToHomePage" finished-at="2025-08-01T02:26:45 IST" duration-ms="351" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- navigateToHomePage -->
+        <test-method signature="testAddFlightPageNavigation()[pri:0, instance:tests.AdminTest@34e9fd99]" started-at="2025-08-01T02:26:45 IST" name="testAddFlightPageNavigation" description="Test add flight page navigation" finished-at="2025-08-01T02:26:56 IST" duration-ms="11032" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testAddFlightPageNavigation -->
+        <test-method is-config="true" signature="navigateToHomePage()[pri:0, instance:tests.AdminTest@34e9fd99]" started-at="2025-08-01T02:26:56 IST" name="navigateToHomePage" finished-at="2025-08-01T02:26:56 IST" duration-ms="63" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- navigateToHomePage -->
+        <test-method signature="testAdminDashboardNavigation()[pri:0, instance:tests.AdminTest@34e9fd99]" started-at="2025-08-01T02:26:56 IST" name="testAdminDashboardNavigation" description="Test admin dashboard navigation" finished-at="2025-08-01T02:27:06 IST" duration-ms="10688" status="FAIL">
+          <exception class="java.lang.AssertionError">
+            <message>
+              <![CDATA[Admin dashboard should be loaded expected [true] but found [false]]]>
+            </message>
+            <full-stacktrace>
+              <![CDATA[java.lang.AssertionError: Admin dashboard should be loaded expected [true] but found [false]
+at org.testng.Assert.fail(Assert.java:111)
+at org.testng.Assert.failNotEquals(Assert.java:1578)
+at org.testng.Assert.assertTrue(Assert.java:57)
+at tests.AdminTest.testAdminDashboardNavigation(AdminTest.java:41)
+at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:104)
+at java.base/java.lang.reflect.Method.invoke(Method.java:565)
+at org.testng.internal.invokers.MethodInvocationHelper.invokeMethod(MethodInvocationHelper.java:139)
+at org.testng.internal.invokers.TestInvoker.invokeMethod(TestInvoker.java:664)
+at org.testng.internal.invokers.TestInvoker.invokeTestMethod(TestInvoker.java:228)
+at org.testng.internal.invokers.MethodRunner.runInSequence(MethodRunner.java:63)
+at org.testng.internal.invokers.TestInvoker$MethodInvocationAgent.invoke(TestInvoker.java:961)
+at org.testng.internal.invokers.TestInvoker.invokeTestMethods(TestInvoker.java:201)
+at org.testng.internal.invokers.TestMethodWorker.invokeTestMethods(TestMethodWorker.java:148)
+at org.testng.internal.invokers.TestMethodWorker.run(TestMethodWorker.java:128)
+at java.base/java.util.concurrent.Executors$RunnableAdapter.call(Executors.java:545)
+at java.base/java.util.concurrent.FutureTask.run(FutureTask.java:328)
+at org.testng.internal.thread.graph.TestNGFutureTask.run(TestNGFutureTask.java:22)
+at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1095)
+at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:619)
+at java.base/java.lang.Thread.run(Thread.java:1447)
+]]>
+            </full-stacktrace>
+          </exception> <!-- java.lang.AssertionError -->
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testAdminDashboardNavigation -->
+        <test-method is-config="true" signature="navigateToHomePage()[pri:0, instance:tests.AdminTest@34e9fd99]" started-at="2025-08-01T02:27:06 IST" name="navigateToHomePage" finished-at="2025-08-01T02:27:07 IST" duration-ms="41" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- navigateToHomePage -->
+        <test-method signature="testAdminLoginForm()[pri:0, instance:tests.AdminTest@34e9fd99]" started-at="2025-08-01T02:27:07 IST" name="testAdminLoginForm" description="Test admin login form fields" finished-at="2025-08-01T02:27:07 IST" duration-ms="642" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testAdminLoginForm -->
+        <test-method is-config="true" signature="navigateToHomePage()[pri:0, instance:tests.AdminTest@34e9fd99]" started-at="2025-08-01T02:27:07 IST" name="navigateToHomePage" finished-at="2025-08-01T02:27:07 IST" duration-ms="49" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- navigateToHomePage -->
+        <test-method signature="testAdminLoginPageLoads()[pri:0, instance:tests.AdminTest@34e9fd99]" started-at="2025-08-01T02:27:07 IST" name="testAdminLoginPageLoads" description="Test admin login page loads correctly" finished-at="2025-08-01T02:27:08 IST" duration-ms="278" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testAdminLoginPageLoads -->
+        <test-method is-config="true" signature="navigateToHomePage()[pri:0, instance:tests.AdminTest@34e9fd99]" started-at="2025-08-01T02:27:08 IST" name="navigateToHomePage" finished-at="2025-08-01T02:27:08 IST" duration-ms="41" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- navigateToHomePage -->
+        <test-method signature="testChangePasswordPageNavigation()[pri:0, instance:tests.AdminTest@34e9fd99]" started-at="2025-08-01T02:27:08 IST" name="testChangePasswordPageNavigation" description="Test change password page navigation" finished-at="2025-08-01T02:27:18 IST" duration-ms="10604" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testChangePasswordPageNavigation -->
+        <test-method is-config="true" signature="navigateToHomePage()[pri:0, instance:tests.AdminTest@34e9fd99]" started-at="2025-08-01T02:27:18 IST" name="navigateToHomePage" finished-at="2025-08-01T02:27:18 IST" duration-ms="59" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- navigateToHomePage -->
+        <test-method signature="testShowBookingsPageNavigation()[pri:0, instance:tests.AdminTest@34e9fd99]" started-at="2025-08-01T02:27:18 IST" name="testShowBookingsPageNavigation" description="Test show bookings page navigation" finished-at="2025-08-01T02:27:29 IST" duration-ms="10738" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testShowBookingsPageNavigation -->
+        <test-method is-config="true" signature="tearDown()[pri:0, instance:tests.AdminTest@34e9fd99]" started-at="2025-08-01T02:27:29 IST" name="tearDown" finished-at="2025-08-01T02:27:29 IST" duration-ms="160" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- tearDown -->
+      </class> <!-- tests.AdminTest -->
+    </test> <!-- Admin Tests -->
+  </suite> <!-- FlyAway Test Suite -->
+</testng-results>

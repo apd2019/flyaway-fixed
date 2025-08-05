@@ -1,0 +1,24 @@
+#!/bin/bash
+# Local MySQL Setup Script for FlyAway
+
+echo "Setting up FlyAway database in local MySQL..."
+
+# Check if MySQL is running
+if ! mysqladmin ping -h localhost -u root -p --silent; then
+    echo "❌ MySQL is not running. Please start MySQL server first."
+    exit 1
+fi
+
+echo "✅ MySQL server is running"
+
+# Create database and import schema
+echo "Creating flyaway database..."
+mysql -u root -p -e "CREATE DATABASE IF NOT EXISTS flyaway DEFAULT CHARACTER SET utf8 COLLATE utf8_unicode_ci;"
+
+echo "Importing database schema..."
+mysql -u root -p flyaway < flyaway_local.sql
+
+echo "✅ Database setup complete!"
+echo ""
+echo "To verify the setup, run:"
+echo "mysql -u root -p flyaway -e \"SELECT COUNT(*) FROM flight;\""

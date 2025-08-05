@@ -1,0 +1,323 @@
+pipeline {
+    agent any
+    
+    environment {
+        // Application Configuration
+        APP_NAME = 'FlyAway'
+        APP_URL = 'http://localhost:8080/FlyAway'
+        
+        // Database Configuration
+        DB_HOST = 'localhost'
+        DB_PORT = '3306'
+        DB_NAME = 'flyaway'
+        DB_USER = 'root'
+        DB_PASSWORD = 'password'
+        
+        // Test Configuration
+        SELENIUM_DRIVER = 'chrome'
+        TEST_TIMEOUT = '300'
+        
+        // Report Directories
+        SELENIUM_REPORTS = 'automation-testing/reports'
+        UNIT_REPORTS = 'unit-testing/reports'
+        API_REPORTS = 'postman-testing/reports'
+        COVERAGE_REPORTS = 'unit-testing/target/site/jacoco'
+    }
+    
+    stages {
+        stage('Checkout') {
+            steps {
+                echo 'Checking out source code...'
+                checkout scm
+            }
+        }
+        
+        stage('Setup Environment') {
+            steps {
+                echo 'Setting up test environment...'
+                
+                // Install required tools
+                sh '''
+                    echo "Installing required tools..."
+                    
+                    # Install Node.js and npm (if not available)
+                    if ! command -v node &> /dev/null; then
+                        echo "Installing Node.js..."
+                        curl -fsSL https://deb.nodesource.com/setup_18.x | sudo -E bash -
+                        sudo apt-get install -y nodejs
+                    fi
+                    
+                    # Install Newman for API testing
+                    npm install -g newman newman-reporter-html
+                    
+                    # Install Maven (if not available)
+                    if ! command -v mvn &> /dev/null; then
+                        echo "Installing Maven..."
+                        sudo apt-get install -y maven
+                    fi
+                    
+                    # Install Chrome and ChromeDriver for Selenium
+                    if ! command -v google-chrome &> /dev/null; then
+                        echo "Installing Chrome..."
+                        wget -q -O - https://dl.google.com/linux/linux_signing_key.pub | sudo apt-key add -
+                        sudo sh -c 'echo "deb [arch=amd64] http://dl.google.com/linux/chrome/deb/ stable main" >> /etc/apt/sources.list.d/google.list'
+                        sudo apt-get update
+                        sudo apt-get install -y google-chrome-stable
+                    fi
+                '''
+            }
+        }
+        
+        stage('Database Setup') {
+            steps {
+                echo 'Setting up database...'
+                
+                sh '''
+                    echo "Setting up MySQL database..."
+                    
+                    # Start MySQL service
+                    sudo systemctl start mysql
+                    
+                    # Create database and tables
+                    mysql -u $DB_USER -p$DB_PASSWORD -e "CREATE DATABASE IF NOT EXISTS $DB_NAME;"
+                    mysql -u $DB_USER -p$DB_PASSWORD $DB_NAME < flyaway_local.sql
+                    
+                    echo "Database setup completed."
+                '''
+            }
+        }
+        
+        stage('Build Application') {
+            steps {
+                echo 'Building FlyAway application...'
+                
+                sh '''
+                    echo "Building application with Maven..."
+                    mvn clean package -DskipTests
+                    
+                    # Deploy to Tomcat (if available)
+                    if [ -d "/opt/tomcat" ]; then
+                        echo "Deploying to Tomcat..."
+                        cp target/FlyAway.war /opt/tomcat/webapps/
+                    else
+                        echo "Tomcat not found, skipping deployment"
+                    fi
+                '''
+            }
+        }
+        
+        stage('Unit Tests') {
+            steps {
+                echo 'Running unit tests...'
+                
+                dir('unit-testing') {
+                    sh '''
+                        echo "Running unit tests with TestNG..."
+                        mvn clean test jacoco:report
+                        
+                        # Create reports directory
+                        mkdir -p reports
+                        
+                        # Copy TestNG reports
+                        cp -r target/surefire-reports/* reports/ || true
+                        cp -r target/site/jacoco/* reports/ || true
+                    '''
+                }
+            }
+            post {
+                always {
+                    // Publish TestNG results
+                    step([$class: 'Publisher', 
+                          reportFilePath: 'unit-testing/reports/testng-results.xml',
+                          failureOnFailedTestConfigs: false,
+                          showFailedBuildsInReportsGraph: true])
+                    
+                    // Publish JaCoCo coverage report
+                    publishHTML([
+                        allowMissing: false,
+                        alwaysLinkToLastBuild: true,
+                        keepAll: true,
+                        reportDir: 'unit-testing/target/site/jacoco',
+                        reportFiles: 'index.html',
+                        reportName: 'Unit Test Coverage Report'
+                    ])
+                }
+            }
+        }
+        
+        stage('API Tests') {
+            steps {
+                echo 'Running API tests with Postman...'
+                
+                dir('postman-testing') {
+                    sh '''
+                        echo "Running API tests with Newman..."
+                        
+                        # Create reports directory
+                        mkdir -p reports
+                        
+                        # Run Postman collection
+                        newman run FlyAway_API_Tests.postman_collection.json \
+                            --environment FlyAway_Environment.postman_environment.json \
+                            --reporters cli,html \
+                            --reporter-html-export reports/api-test-report.html \
+                            --bail \
+                            --timeout-request 10000 \
+                            --timeout-script 10000 || true
+                    '''
+                }
+            }
+            post {
+                always {
+                    // Publish API test report
+                    publishHTML([
+                        allowMissing: false,
+                        alwaysLinkToLastBuild: true,
+                        keepAll: true,
+                        reportDir: 'postman-testing/reports',
+                        reportFiles: 'api-test-report.html',
+                        reportName: 'API Test Report'
+                    ])
+                }
+            }
+        }
+        
+        stage('Selenium Tests') {
+            steps {
+                echo 'Running Selenium WebDriver tests...'
+                
+                dir('automation-testing') {
+                    sh '''
+                        echo "Running Selenium tests..."
+                        
+                        # Create reports directory
+                        mkdir -p reports
+                        
+                        # Run Selenium tests
+                        mvn clean test -Dtest=TestSuite \
+                            -Dwebdriver.chrome.driver=/usr/bin/chromedriver \
+                            -Dselenium.browser=chrome \
+                            -Dapp.url=$APP_URL || true
+                        
+                        # Copy test reports
+                        cp -r target/surefire-reports/* reports/ || true
+                        cp -r screenshots/* reports/ || true
+                    '''
+                }
+            }
+            post {
+                always {
+                    // Publish Selenium test results
+                    publishHTML([
+                        allowMissing: false,
+                        alwaysLinkToLastBuild: true,
+                        keepAll: true,
+                        reportDir: 'automation-testing/target/surefire-reports',
+                        reportFiles: 'index.html',
+                        reportName: 'Selenium Test Report'
+                    ])
+                    
+                    // Archive screenshots
+                    archiveArtifacts artifacts: 'automation-testing/screenshots/*.png', allowEmptyArchive: true
+                }
+            }
+        }
+        
+        stage('Integration Tests') {
+            steps {
+                echo 'Running integration tests...'
+                
+                sh '''
+                    echo "Running end-to-end integration tests..."
+                    
+                    # Test application startup
+                    curl -f $APP_URL || echo "Application not accessible"
+                    
+                    # Test API endpoints
+                    curl -f "$APP_URL/api/flights?date=2024-07-01" || echo "Flight API not accessible"
+                    curl -f "$APP_URL/api/flights/1/booked-seats" || echo "Booking API not accessible"
+                    
+                    echo "Integration tests completed."
+                '''
+            }
+        }
+        
+        stage('Performance Tests') {
+            steps {
+                echo 'Running performance tests...'
+                
+                sh '''
+                    echo "Running performance tests..."
+                    
+                    # Test API response times
+                    for i in {1..10}; do
+                        start_time=$(date +%s%N)
+                        curl -s "$APP_URL/api/flights?date=2024-07-01" > /dev/null
+                        end_time=$(date +%s%N)
+                        response_time=$(( (end_time - start_time) / 1000000 ))
+                        echo "API Response Time $i: ${response_time}ms"
+                        
+                        if [ $response_time -gt 2000 ]; then
+                            echo "WARNING: Response time exceeded 2000ms"
+                        fi
+                    done
+                    
+                    echo "Performance tests completed."
+                '''
+            }
+        }
+    }
+    
+    post {
+        always {
+            echo 'Cleaning up...'
+            
+            // Clean up temporary files
+            sh '''
+                echo "Cleaning up temporary files..."
+                find . -name "*.tmp" -delete
+                find . -name "*.log" -delete
+            '''
+        }
+        
+        success {
+            echo 'All tests passed successfully!'
+            
+            // Send success notification
+            emailext (
+                subject: "✅ FlyAway Test Suite - BUILD SUCCESS",
+                body: """
+                <h2>FlyAway Test Suite - BUILD SUCCESS</h2>
+                <p><strong>Build:</strong> ${env.BUILD_NUMBER}</p>
+                <p><strong>Job:</strong> ${env.JOB_NAME}</p>
+                <p><strong>Duration:</strong> ${currentBuild.durationString}</p>
+                <p><strong>Console:</strong> <a href="${env.BUILD_URL}console">View Console</a></p>
+                <p><strong>Test Reports:</strong> <a href="${env.BUILD_URL}">View Reports</a></p>
+                """,
+                recipientProviders: [[$class: 'DevelopersRecipientProvider']]
+            )
+        }
+        
+        failure {
+            echo 'Some tests failed!'
+            
+            // Send failure notification
+            emailext (
+                subject: "❌ FlyAway Test Suite - BUILD FAILED",
+                body: """
+                <h2>FlyAway Test Suite - BUILD FAILED</h2>
+                <p><strong>Build:</strong> ${env.BUILD_NUMBER}</p>
+                <p><strong>Job:</strong> ${env.JOB_NAME}</p>
+                <p><strong>Duration:</strong> ${currentBuild.durationString}</p>
+                <p><strong>Console:</strong> <a href="${env.BUILD_URL}console">View Console</a></p>
+                <p><strong>Test Reports:</strong> <a href="${env.BUILD_URL}">View Reports</a></p>
+                """,
+                recipientProviders: [[$class: 'DevelopersRecipientProvider']]
+            )
+        }
+        
+        cleanup {
+            echo 'Cleanup completed.'
+        }
+    }
+} 

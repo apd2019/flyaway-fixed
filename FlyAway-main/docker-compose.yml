@@ -1,0 +1,28 @@
+version: '3.8'
+
+services:
+  mysql:
+    image: mysql:8.0
+    container_name: flyaway-mysql
+    restart: unless-stopped
+    environment:
+      MYSQL_ROOT_PASSWORD: your_root_password_here
+      MYSQL_DATABASE: flyaway
+      MYSQL_USER: flyaway_user
+      MYSQL_PASSWORD: flyaway_password
+    ports:
+      - "3306:3306"
+    volumes:
+      - mysql_data:/var/lib/mysql
+      - ./flyaway_local.sql:/docker-entrypoint-initdb.d/flyaway_local.sql
+    command: --default-authentication-plugin=mysql_native_password
+    networks:
+      - flyaway-network
+
+volumes:
+  mysql_data:
+    driver: local
+
+networks:
+  flyaway-network:
+    driver: bridge 
